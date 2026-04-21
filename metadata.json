@@ -1,0 +1,6 @@
+{
+  "name": "neuro.",
+  "description": "Minimalist AI productivity assistant with 3D neural network visualization.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": []
+}
