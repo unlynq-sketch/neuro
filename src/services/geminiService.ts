@@ -6,7 +6,18 @@ export interface ProcessingResult {
   actions: { type: NodeType; content: string }[];
 }
 
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+let apiKey = "";
+
+// Check if we are in AI Studio (process.env is available)
+if (typeof process !== 'undefined' && process.env && process.env.GEMINI_API_KEY) {
+  apiKey = process.env.GEMINI_API_KEY;
+} else {
+  // Safe fallback for Vercel / standard Vite production deployments
+  // @ts-ignore
+  apiKey = import.meta.env.VITE_GEMINI_API_KEY as string;
+}
+
+const ai = new GoogleGenAI({ apiKey });
 
 const logThoughtFunc: FunctionDeclaration = {
   name: "logThought",

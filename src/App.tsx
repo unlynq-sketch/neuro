@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Routes, Route, Link } from 'react-router-dom';
+import { Analytics } from "@vercel/analytics/react";
 import { AppProvider } from './store';
 import { ChatInterface } from './components/ChatInterface';
 import { Network3D } from './components/Network3D';
@@ -60,7 +61,8 @@ export default function App() {
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/refund" element={<Refund />} />
         </Routes>
-
+        
+        <Analytics />
       </div>
     </AppProvider>
   );
